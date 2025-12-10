@@ -1,0 +1,66 @@
+                    <div class="mt-5">
+                        <h5><i class="fas fa-share-alt me-2" style="color: var(--gold-medium);"></i> Síguenos en redes sociales</h5>
+                        <div class="social-icons mt-3 ms-2">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        </div>
+                            <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-industry me-2"></i> DESIN CORPORATIONS
+                    </div>
+                    <p>Honestos y comprometidos con cada uno de nuestros clientes. ¡Somos tu mejor opción en servicios industriales!</p>
+                    
+                    <div class="mt-4">
+                        <h6>Suscríbete a nuestro boletín</h6>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                            <button class="btn" type="button" style="background-color: var(--gold-medium); color: var(--accent-dark);">Suscribir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Servicios</h5>
+                    <div class="footer-links">
+                        <a href="servicios.html">Mantenimiento Industrial</a>
+                        <a href="servicios.html">Reciclaje</a>
+                        <a href="servicios.html">Transporte de Carga</a>
+                        <a href="servicios.html">Mantenimiento Estructural</a>
+                        <a href="servicios.html">Suministros Industriales</a>
+                        <a href="servicios.html">Sistemas Eléctricos</a>
+                        <a href="servicios.html">Maquila de Personal</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Empresa</h5>
+                    <div class="footer-links">
+                        <a href="quienessomos.html">Quiénes Somos</a>
+                        <a href="contacto.html">Trabaja con Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Contacto</h5>
+                    <div class="footer-contact mb-3">
+                        <p><i class="fas fa-phone-alt"></i> 722 846 6152</p>
+                        <p><i class="fas fa-envelope"></i> desincorporations@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Col. La Constitución Totoltepec</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8am - 5pm</p>
+                        <p><i class="fas fa-clock"></i> Sáb-Dom: 8am - 1pm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 CORENEXUS. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>

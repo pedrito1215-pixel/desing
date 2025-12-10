@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIN CORPORATIONS - Contáctanos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet para mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --light-bg: #F5F3EF;
+            --medium-light: #D9D5CC;
+            --dark-text: #2A2118;
+            --accent-dark: #5B4E1F;
+            --gold-light: #E6C78D;
+            --gold-medium: #D9A648;
+            --mustard: #B37B2E;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        /* Header y Navegación */
+        .navbar {
+            background-color: var(--light-bg);
+            box-shadow: 0 2px 15px rgba(42, 33, 24, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--accent-dark) !important;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-brand span {
+            color: var(--mustard);
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--accent-dark) !important;
+            margin: 0 5px;
+            padding: 8px 16px !important;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--mustard) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold-medium);
+            bottom: 0;
+            left: 50%;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover:after {
+            width: 80%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(91, 78, 31, 0.85), rgba(91, 78, 31, 0.8)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-bg);
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;charset=utf8,<svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23F5F3EF"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero .lead {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background-color: var(--gold-medium);
+            border: none;
+            color: var(--accent-dark);
+            padding: 14px 40px;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(217, 166, 72, 0.4);
+        }
+        
+        .btn-hero:hover {
+            background-color: var(--mustard);
+            color: var(--light-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(179, 123, 46, 0.5);
+        }
+        
+        /* Secciones generales */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            color: var(--accent-dark);
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 2.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background-color: var(--gold-medium);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+        
+        /* Tarjetas de contacto */
+        .contact-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(42, 33, 24, 0.05);
+            height: 100%;
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid var(--accent-dark);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(42, 33, 24, 0.1);
+            border-top-color: var(--mustard);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(91, 78, 31, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--accent-dark);
+            font-size: 2.5rem;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover .contact-icon {
+            background-color: rgba(217, 166, 72, 0.1);
+            color: var(--mustard);
+        }
+        
+        /* Botones de contacto */
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-call {
+            background-color: var(--gold-medium);
+            color: var(--accent-dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-call:hover {
+            background-color: var(--mustard);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 166, 72, 0.3);
+        }
+        
+        .btn-email {
+            background-color: var(--accent-dark);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-email:hover {
+            background-color: #3a3218;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 78, 31, 0.3);
+        }
+        
+        /* Formulario de contacto */
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(42, 33, 24, 0.08);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid var(--medium-light);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent-dark);
+            box-shadow: 0 0 0 0.2rem rgba(91, 78, 31, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-dark);
+            border-color: var(--accent-dark);
+            padding: 12px 40px;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--mustard);
+            border-color: var(--mustard);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 78, 31, 0.3);
+        }
+        
+        /* Mapa */
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(42, 33, 24, 0.1);
+            z-index: 1;
+        }
+        
+        .leaflet-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Horarios */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .schedule-table tr {
+            border-bottom: 1px solid var(--medium-light);
+        }
+        
+        .schedule-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-table td {
+            padding: 12px 0;
+        }
+        
+        .schedule-table td:first-child {
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--medium-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background-color: rgba(91, 78, 31, 0.05);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--accent-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--accent-dark);
+            color: var(--light-bg);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold-medium);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold-light);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links a {
+            color: rgba(245, 243, 239, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold-light);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            color: var(--gold-medium);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(245, 243, 239, 0.1);
+            border-radius: 50%;
+            color: var(--light-bg);
+            font-size: 1.2rem;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold-medium);
+            color: var(--accent-dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(245, 243, 239, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(245, 243, 239, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--accent-dark);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .modal-title {
+            color: var(--gold-light);
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .lead {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="iindex.html">
+                    <i class="fas fa-industry"></i> DESIN <span>CORPORATIONS</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="iindex.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="quienessomos.html">Quiénes Somos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicios.html">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contacto.html">Contáctanos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero / Contáctanos -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold">CONTÁCTANOS</h1>
+                    <span class="accent-line"></span>
+                    <p class="lead">Estamos aquí para ayudarte. Ponte en contacto con nosotros para cualquier consulta, cotización o solicitud de servicio.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                        <a href="tel:7228466152" class="btn btn-hero">Llamar Ahora <i class="fas fa-phone ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Información de Contacto -->
+    <section id="info-contacto" class="section-padding section-bg">
+        <div class="container">
+            <h2 class="section-title">Información de Contacto</h2>
+            <p class="text-center lead mb-5">Contáctanos por cualquiera de estos medios. Estamos disponibles para atenderte.</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Teléfonos</h4>
+                        <p class="mb-3">Llámanos para una atención inmediata:</p>
+                        <p class="h5 mb-3">722 846 6152</p>
+                        <p class="mb-3">722 821 4063</p>
+                        <div class="mt-4">
+                            <a href="tel:7228466152" class="btn btn-call me-2 mb-2">
+                                <i class="fas fa-phone me-2"></i> Llamar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Correo Electrónico</h4>
+                        <p class="mb-3">Escríbenos para consultas detalladas:</p>
+                        <p class="h5 mb-3">desincorporations@gmail.com</p>
+                        <p class="mb-3">rogetrinidad@gmail.com</p>
+                        <div class="mt-4">
+                            <button class="btn btn-email mb-2" data-bs-toggle="modal" data-bs-target="#modalEmail">
+                                <i class="fas fa-envelope me-2"></i> Enviar Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p class="mb-3">Chatea con nosotros para respuestas rápidas:</p>
+                        <p class="h5 mb-3">722 846 6152</p>
+                        <p class="mb-3">Respuesta en minutos</p>
+                        <div class="mt-4">
+                            <button class="btn btn-whatsapp mb-2" id="whatsappBtn">
+                                <i class="fab fa-whatsapp me-2"></i> Chatear por WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="contact-card h-100">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Dirección</h4>
+                        <p class="mb-3">Visítanos en nuestras oficinas:</p>
+                        <p class="h5 mb-3">Colonia La Constitución Totoltepec</p>
+                        <p>Juan Escutia y Francisco Villa</p>
+                        <p>Estado de México</p>
+                        <p class="mb-3">C.P. 50236</p>
+                        <div class="mt-4">
+                            <button class="btn btn-primary" id="directionsBtn">
+                                <i class="fas fa-directions me-2"></i> Cómo llegar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-card h-100">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Horario de Atención</h4>
+                        <p class="mb-4">Estamos disponibles en los siguientes horarios:</p>
+                        
+                        <table class="schedule-table">
+                            <tr>
+                                <td>Lunes a Viernes:</td>
+                                <td>8:00 am - 17:00 pm</td>
+                            </tr>
+                            <tr>
+                                <td>Sábados:</td>
+                                <td>8:00 am - 13:00 pm</td>
+                            </tr>
+                            <tr>
+                                <td>Domingos:</td>
+                                <td>8:00 am - 13:00 pm</td>
+                            </tr>
+                            <tr>
+                                <td>Servicios de emergencia:</td>
+                                <td>24/7 con previa cita</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="mt-4">
+                            <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalSchedule">
+                                <i class="fas fa-calendar-alt me-2"></i> Solicitar cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Formulario de Contacto -->
+    <section id="form-contacto" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Formulario de Contacto</h2>
+            <p class="text-center lead mb-5">Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas.</p>
+            
+            <div class="row">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <div class="contact-form">
+                        <form id="mainContactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="company" class="form-label">Empresa (opcional)</label>
+                                    <input type="text" class="form-control" id="company">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Correo Electrónico *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="service" class="form-label">Servicio de interés *</label>
+                                <select class="form-select" id="service" required>
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="mantenimiento">Mantenimiento Industrial</option>
+                                    <option value="reciclaje">Reciclaje</option>
+                                    <option value="transporte">Transporte de Carga</option>
+                                    <option value="estructural">Mantenimiento Estructural</option>
+                                    <option value="suministros">Suministros Industriales</option>
+                                    <option value="electricos">Sistemas Eléctricos</option>
+                                    <option value="maquila">Maquila de Personal</option>
+                                    <option value="varios">Varios servicios</option>
+                                    <option value="cotizacion">Cotización general</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="urgency" class="form-label">Urgencia del servicio</label>
+                                <select class="form-select" id="urgency">
+                                    <option value="normal">Normal (1-2 semanas)</option>
+                                    <option value="urgente">Urgente (3-7 días)</option>
+                                    <option value="emergencia">Emergencia (24-48 horas)</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Mensaje *</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Describe brevemente tu requerimiento..." required></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Deseo recibir información sobre promociones y novedades
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Enviar Mensaje</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5">
+                    <div class="mb-5">
+                        <h3 class="mb-4" style="color: var(--accent-dark);">¿Por qué contactarnos?</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Respuesta en menos de 24 horas</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Cotización sin compromiso</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Asesoría técnica especializada</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Visita de diagnóstico gratuita</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Presupuesto detallado y transparente</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2" style="color: var(--mustard);"></i> Garantía en todos nuestros servicios</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <h3 class="mb-4" style="color: var(--accent-dark);">Solicitudes frecuentes</h3>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>¿Cuánto tiempo tardan en responder?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Respondemos todas las consultas en menos de 24 horas hábiles. Para emergencias, contamos con un número especial disponible las 24 horas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>¿Ofrecen servicios de emergencia?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Sí, contamos con servicio de emergencia 24/7 para mantenimiento industrial y reparaciones urgentes. El costo puede variar según la urgencia y horario.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>¿Realizan visitas de diagnóstico?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Sí, ofrecemos una primera visita de diagnóstico gratuita para evaluar sus necesidades y proporcionar una cotización precisa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Mapa -->
+    <section id="mapa" class="section-padding section-bg">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <p class="text-center lead mb-5">Visítanos en nuestras instalaciones. Estamos ubicados estratégicamente para servirte mejor.</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div id="map" class="mb-4"></div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-car me-3 mt-1" style="color: var(--accent-dark); font-size: 1.5rem;"></i>
+                                <div>
+                                    <h5>Cómo llegar en auto</h5>
+                                    <p class="mb-0">Desde la autopista México-Toluca, tomar la salida hacia Totoltepec. Nuestras instalaciones se encuentran a 10 minutos de la salida.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-bus me-3 mt-1" style="color: var(--accent-dark); font-size: 1.5rem;"></i>
+                                <div>
+                                    <h5>Cómo llegar en transporte público</h5>
+                                    <p class="mb-0">Tomar la ruta de transporte público hacia Totoltepec. Nuestras oficinas están a 5 minutos caminando desde la parada principal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-industry me-2"></i> DESIN CORPORATIONS
+                    </div>
+                    <p>Honestos y comprometidos con cada uno de nuestros clientes. ¡Somos tu mejor opción en servicios industriales!</p>
+                    
+                    <div class="mt-4">
+                        <h6>Suscríbete a nuestro boletín</h6>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                            <button class="btn" type="button" style="background-color: var(--gold-medium); color: var(--accent-dark);">Suscribir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Servicios</h5>
+                    <div class="footer-links">
+                        <a href="servicios.html">Mantenimiento Industrial</a>
+                        <a href="servicios.html">Reciclaje</a>
+                        <a href="servicios.html">Transporte de Carga</a>
+                        <a href="servicios.html">Mantenimiento Estructural</a>
+                        <a href="servicios.html">Suministros Industriales</a>
+                        <a href="servicios.html">Sistemas Eléctricos</a>
+                        <a href="servicios.html">Maquila de Personal</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Empresa</h5>
+                    <div class="footer-links">
+                        <a href="quienessomos.html">Quiénes Somos</a>
+                        <a href="contacto.html">Trabaja con Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Contacto</h5>
+                    <div class="footer-contact mb-3">
+                        <p><i class="fas fa-phone-alt"></i> 722 846 6152</p>
+                        <p><i class="fas fa-envelope"></i> desincorporations@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Col. La Constitución Totoltepec</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8am - 5pm</p>
+                        <p><i class="fas fa-clock"></i> Sáb-Dom: 8am - 1pm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 CORENEXUS. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modal Email -->
+    <div class="modal fade" id="modalEmail" tabindex="-1" aria-labelledby="modalEmailLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalEmailLabel">Enviar Email</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Puedes enviarnos un correo electrónico directamente a:</p>
+                    <div class="alert alert-info">
+                        <strong>desincorporations@gmail.com</strong><br>
+                        <strong>rogetrinidad@gmail.com</strong>
+                    </div>
+                    <p>O copiar las direcciones haciendo clic en los botones:</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-email mb-2" id="copyEmail1">
+                            <i class="fas fa-copy me-2"></i> Copiar desincorporations@gmail.com
+                        </button>
+                        <button class="btn btn-email" id="copyEmail2">
+                            <i class="fas fa-copy me-2"></i> Copiar rogetrinidad@gmail.com
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Schedule -->
+    <div class="modal fade" id="modalSchedule" tabindex="-1" aria-labelledby="modalScheduleLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalScheduleLabel">Solicitar Cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="scheduleForm">
+                        <div class="mb-3">
+                            <label for="scheduleName" class="form-label">Nombre completo *</label>
+                            <input type="text" class="form-control" id="scheduleName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="schedulePhone" class="form-label">Teléfono *</label>
+                            <input type="tel" class="form-control" id="schedulePhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleDate" class="form-label">Fecha preferida *</label>
+                            <input type="date" class="form-control" id="scheduleDate" required min="<?php echo date('Y-m-d'); ?>">
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleTime" class="form-label">Horario preferido *</label>
+                            <select class="form-select" id="scheduleTime" required>
+                                <option value="">Selecciona un horario</option>
+                                <option value="8-10">8:00 - 10:00 am</option>
+                                <option value="10-12">10:00 - 12:00 pm</option>
+                                <option value="12-14">12:00 - 2:00 pm</option>
+                                <option value="14-16">2:00 - 4:00 pm</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleReason" class="form-label">Motivo de la visita *</label>
+                            <textarea class="form-control" id="scheduleReason" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Solicitar Cita</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS y Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <!-- Leaflet para mapa -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Inicializar mapa
+        function initMap() {
+            // Coordenadas aproximadas de Totoltepec, Estado de México
+            const map = L.map('map').setView([19.315, -99.585], 14);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Marcador para DESIN CORPORATIONS
+            const marker = L.marker([19.315, -99.585]).addTo(map)
+                .bindPopup('<strong>DESIN CORPORATIONS</strong><br>Col. La Constitución Totoltepec<br>Juan Escutia y Francisco Villa<br>Estado de México')
+                .openPopup();
+        }
+        
+        // Inicializar mapa cuando el documento esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+            
+            // Smooth scroll para los enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Actualizar la navegación activa
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Manejo del formulario principal de contacto
+            document.getElementById('mainContactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simular envío del formulario
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Enviando...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('¡Gracias por contactarnos! Hemos recibido tu mensaje. Nos pondremos en contacto contigo en menos de 24 horas.');
+                    this.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            });
+            
+            // Manejo del formulario de cita
+            document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                alert('¡Cita solicitada con éxito! Te contactaremos para confirmar la fecha y hora.');
+                this.reset();
+                bootstrap.Modal.getInstance(document.getElementById('modalSchedule')).hide();
+            });
+            
+            // Botón de WhatsApp
+            document.getElementById('whatsappBtn').addEventListener('click', function() {
+                const phone = '7228466152';
+                const message = "Hola, me gustaría obtener más información sobre los servicios de DESIN CORPORATIONS.";
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            });
+            
+            // Botón de direcciones
+            document.getElementById('directionsBtn').addEventListener('click', function() {
+                const address = "Colonia La Constitución Totoltepec, Juan Escutia y Francisco Villa, Estado de México";
+                window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
+            });
+            
+            // Botones para copiar email
+            document.getElementById('copyEmail1').addEventListener('click', function() {
+                navigator.clipboard.writeText('desincorporations@gmail.com').then(() => {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check me-2"></i> ¡Copiado!';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                });
+            });
+            
+            document.getElementById('copyEmail2').addEventListener('click', function() {
+                navigator.clipboard.writeText('rogetrinidad@gmail.com').then(() => {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check me-2"></i> ¡Copiado!';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                });
+            });
+            
+            // Suscripción a newsletter
+            document.getElementById('subscribeBtn').addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value;
+                if(email && email.includes('@')) {
+                    alert(`¡Gracias por suscribirte con el correo: ${email}!`);
+                    document.getElementById('newsletterEmail').value = '';
+                } else {
+                    alert('Por favor ingresa un correo electrónico válido.');
+                }
+            });
+            
+            // FAQ interactivo
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+                    
+                    // Cerrar todas las respuestas
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('show');
+                    });
+                    
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    
+                    // Si no estaba activa, abrir esta
+                    if(!isActive) {
+                        this.classList.add('active');
+                        answer.classList.add('show');
+                    }
+                });
+            });
+            
+            // Enlaces de redes sociales
+            const socialLinks = [
+                'footerFacebook', 'footerInstagram', 'footerLinkedin', 'footerTwitter',
+                'facebookLink', 'instagramLink', 'linkedinLink'
+            ];
+            
+            socialLinks.forEach(id => {
+                const element = document.getElementById(id);
+                if(element) {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Esta funcionalidad estará disponible pronto. Mientras tanto, puedes contactarnos por teléfono o email.');
+                    });
+                }
+            });
+            
+            // Cambiar estilo de la barra de navegación al hacer scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+            
+            // Botones de llamada funcionales
+            document.querySelectorAll('a[href^="tel:"]').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if(window.innerWidth > 768) {
+                        e.preventDefault();
+                        const phone = this.getAttribute('href').replace('tel:', '');
+                        if(confirm(`¿Deseas llamar al ${phone}?`)) {
+                            window.location.href = this.getAttribute('href');
+                        }
+                    }
+                });
+            });
+            
+            // Animaciones de entrada
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Establecer fecha mínima para el formulario de cita
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('scheduleDate').min = today;
+        });
+    </script>
+</body>
+</html>

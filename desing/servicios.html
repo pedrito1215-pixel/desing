@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIN CORPORATIONS - Servicios Industriales</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --light-bg: #F5F3EF;
+            --medium-light: #D9D5CC;
+            --dark-text: #2A2118;
+            --accent-dark: #5B4E1F;
+            --gold-light: #E6C78D;
+            --gold-medium: #D9A648;
+            --mustard: #B37B2E;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        /* Header y Navegación */
+        .navbar {
+            background-color: var(--light-bg);
+            box-shadow: 0 2px 15px rgba(42, 33, 24, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--accent-dark) !important;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-brand span {
+            color: var(--mustard);
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--accent-dark) !important;
+            margin: 0 5px;
+            padding: 8px 16px !important;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--mustard) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold-medium);
+            bottom: 0;
+            left: 50%;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover:after {
+            width: 80%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(91, 78, 31, 0.85), rgba(91, 78, 31, 0.8)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-bg);
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;charset=utf8,<svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23F5F3EF"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero .lead {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background-color: var(--gold-medium);
+            border: none;
+            color: var(--accent-dark);
+            padding: 14px 40px;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(217, 166, 72, 0.4);
+        }
+        
+        .btn-hero:hover {
+            background-color: var(--mustard);
+            color: var(--light-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(179, 123, 46, 0.5);
+        }
+        
+        /* Secciones generales */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            color: var(--accent-dark);
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 2.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background-color: var(--gold-medium);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+        
+        /* Tarjetas de servicios */
+        .service-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            margin-bottom: 30px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(42, 33, 24, 0.05);
+            border-top: 5px solid var(--accent-dark);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(42, 33, 24, 0.1);
+            border-top-color: var(--mustard);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(91, 78, 31, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent-dark);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            background-color: rgba(217, 166, 72, 0.1);
+            color: var(--mustard);
+        }
+        
+        .service-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+        
+        .service-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid var(--medium-light);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-dark);
+            font-weight: bold;
+        }
+        
+        .service-card:hover .service-list li:before {
+            color: var(--mustard);
+        }
+        
+        /* Botones de servicios */
+        .btn-service {
+            background-color: var(--gold-medium);
+            border: none;
+            color: var(--accent-dark);
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-service:hover {
+            background-color: var(--mustard);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 166, 72, 0.3);
+        }
+        
+        .btn-quote {
+            background-color: var(--accent-dark);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-quote:hover {
+            background-color: #3a3218;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 78, 31, 0.3);
+        }
+        
+        /* Modal de servicio */
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--accent-dark);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .modal-title {
+            color: var(--gold-light);
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Proceso de servicio */
+        .process-step {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+            transition: all 0.3s;
+        }
+        
+        .process-step:hover .step-number {
+            background-color: var(--mustard);
+            transform: scale(1.1);
+        }
+        
+        /* Estadísticas */
+        .stats-card {
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(42, 33, 24, 0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(42, 33, 24, 0.1);
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+        }
+        
+        /* Galería de proyectos */
+        .project-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--medium-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background-color: rgba(91, 78, 31, 0.05);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--accent-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--accent-dark);
+            color: var(--light-bg);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold-medium);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold-light);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links a {
+            color: rgba(245, 243, 239, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold-light);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            color: var(--gold-medium);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(245, 243, 239, 0.1);
+            border-radius: 50%;
+            color: var(--light-bg);
+            font-size: 1.2rem;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold-medium);
+            color: var(--accent-dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(245, 243, 239, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(245, 243, 239, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .lead {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="iindex.html">
+                    <i class="fas fa-industry"></i> DESIN <span>CORPORATIONS</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="iindex.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="quienessomos.html">Quiénes Somos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="servicios.html">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto.html">Contáctanos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero / Servicios -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold">NUESTROS SERVICIOS</h1>
+                    <span class="accent-line"></span>
+                    <p class="lead">Soluciones integrales y especializadas para todas tus necesidades industriales</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                        <a href="#servicios-list" class="btn btn-hero">Ver Servicios <i class="fas fa-arrow-down ms-2"></i></a>
+                        <a href="#cotizacion" class="btn btn-hero">Solicitar Cotización <i class="fas fa-file-invoice-dollar ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios Principales -->
+    <section id="servicios-list" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Servicios Industriales Especializados</h2>
+            <p class="text-center lead mb-5">Ofrecemos una amplia gama de servicios para mantener tus operaciones en óptimas condiciones</p>
+            
+            <!-- Mantenimiento Industrial -->
+            <div class="row mb-5 align-items-center fade-in-up">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4 class="card-title text-center">Mantenimiento Industrial</h4>
+                            <p class="card-text text-center mb-4">Soluciones óptimas para equipos e instalaciones industriales</p>
+                            <ul class="service-list">
+                                <li>Mantenimiento correctivo y preventivo</li>
+                                <li>Reparación de equipos industriales</li>
+                                <li>Trabajos de soldadura especializada</li>
+                                <li>Cambio de engranes y baleros</li>
+                                <li>Engrasado en general</li>
+                                <li>Enbobinado de motores eléctricos</li>
+                                <li>Diagnóstico técnico especializado</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service me-2" data-bs-toggle="modal" data-bs-target="#modalMantenimiento">
+                                    <i class="fas fa-info-circle me-2"></i> Más información
+                                </button>
+                                <button class="btn btn-quote" data-service="Mantenimiento Industrial">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3>Mantenimiento Industrial Integral</h3>
+                    <p>Proporcionamos servicios de mantenimiento industrial que garantizan la continuidad operativa de sus equipos e instalaciones. Nuestro enfoque preventivo reduce costos operativos y evita paros no programados.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Diagnóstico especializado</li>
+                                <li>Planificación de mantenimiento</li>
+                                <li>Reparaciones urgentes</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Equipos certificados</li>
+                                <li>Técnicos especializados</li>
+                                <li>Garantía en servicios</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reciclaje -->
+            <div class="row mb-5 align-items-center fade-in-up">
+                <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h4 class="card-title text-center">Servicios de Reciclaje</h4>
+                            <p class="card-text text-center mb-4">Gestión responsable de residuos industriales</p>
+                            <ul class="service-list">
+                                <li>Papel, vidrio y plásticos industriales</li>
+                                <li>Materiales electrónicos y eléctricos</li>
+                                <li>Pilas y baterías especializadas</li>
+                                <li>Tarima, acero y aluminio</li>
+                                <li>Desperdicios de construcción</li>
+                                <li>Recolección de metales varios</li>
+                                <li>Chatarra y materiales reciclables</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service me-2" data-bs-toggle="modal" data-bs-target="#modalReciclaje">
+                                    <i class="fas fa-info-circle me-2"></i> Más información
+                                </button>
+                                <button class="btn btn-quote" data-service="Reciclaje">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <h3>Reciclaje Industrial Responsable</h3>
+                    <p>Ofrecemos soluciones integrales de reciclaje para la industria, garantizando el manejo adecuado de residuos y contribuyendo a la sostenibilidad ambiental de su empresa.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Recolección programada</li>
+                                <li>Separación de materiales</li>
+                                <li>Certificados de disposición</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Cumplimiento normativo</li>
+                                <li>Procesos certificados</li>
+                                <li>Reportes de impacto ambiental</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transporte de Carga -->
+            <div class="row mb-5 align-items-center fade-in-up">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-truck-moving"></i>
+                            </div>
+                            <h4 class="card-title text-center">Transporte de Carga</h4>
+                            <p class="card-text text-center mb-4">Logística y transporte especializado</p>
+                            <ul class="service-list">
+                                <li>Servicio Express y programado</li>
+                                <li>Transporte por tamaño y dimensión</li>
+                                <li>Carga frágil y especializada</li>
+                                <li>Materiales de embalaje especializados</li>
+                                <li>Unidades: tráiler 53', 48', torton</li>
+                                <li>Camioneta 3.5T y 1T</li>
+                                <li>Seguimiento en tiempo real</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service me-2" data-bs-toggle="modal" data-bs-target="#modalTransporte">
+                                    <i class="fas fa-info-circle me-2"></i> Más información
+                                </button>
+                                <button class="btn btn-quote" data-service="Transporte de Carga">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3>Logística y Transporte Especializado</h3>
+                    <p>Brindamos soluciones logísticas completas para el transporte de carga, con unidades modernas y personal capacitado para garantizar la entrega segura y puntual de sus productos.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Cobertura nacional</li>
+                                <li>Rastreo GPS</li>
+                                <li>Seguros de carga</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="service-list">
+                                <li>Carga pesada y voluminosa</li>
+                                <li>Documentación en regla</li>
+                                <li>Soporte 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Todos los Servicios -->
+    <section class="section-padding section-bg">
+        <div class="container">
+            <h2 class="section-title">Todos Nuestros Servicios</h2>
+            <p class="text-center lead mb-5">Explore nuestra completa gama de servicios industriales</p>
+            
+            <div class="row">
+                <!-- Servicio 4: Mantenimiento Estructural -->
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <h5 class="card-title text-center">Mantenimiento Estructural</h5>
+                            <p class="card-text text-center mb-4">Servicios profesionales para conservación de estructuras</p>
+                            <ul class="service-list">
+                                <li>Inspección y evaluación estructural</li>
+                                <li>Reemplazo de láminas metálicas</li>
+                                <li>Reparación e impermeabilización</li>
+                                <li>Refuerzo de columnas y vigas</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service" data-service="Mantenimiento Estructural">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar este servicio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Servicio 5: Suministros Industriales -->
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <h5 class="card-title text-center">Suministros Industriales</h5>
+                            <p class="card-text text-center mb-4">Materiales y equipos para mantenimiento e industria</p>
+                            <ul class="service-list">
+                                <li>Aceites y lubricantes especializados</li>
+                                <li>Filtros diversos para maquinaria</li>
+                                <li>Baterías automotrices e industriales</li>
+                                <li>Grasas y refrigerantes</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service" data-service="Suministros Industriales">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar este servicio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Servicio 6: Sistemas Eléctricos -->
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h5 class="card-title text-center">Sistemas Eléctricos</h5>
+                            <p class="card-text text-center mb-4">Soluciones completas para necesidades eléctricas industriales</p>
+                            <ul class="service-list">
+                                <li>Tableros eléctricos y centros de carga</li>
+                                <li>Sistemas de iluminación industrial</li>
+                                <li>Diagnóstico y corrección de fallas</li>
+                                <li>Instalaciones eléctricas especializadas</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service" data-service="Sistemas Eléctricos">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar este servicio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Servicio 7: Maquila de Personal -->
+                <div class="col-lg-6 col-md-8 mx-auto mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h5 class="card-title text-center">Maquila de Personal</h5>
+                            <p class="card-text text-center mb-4">Soluciones integrales de personal para necesidades operativas</p>
+                            <ul class="service-list">
+                                <li>Personal operativo, técnico y administrativo</li>
+                                <li>Cobertura por proyecto, temporal o permanente</li>
+                                <li>Reclutamiento y selección especializada</li>
+                                <li>Capacitación acorde a procesos productivos</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-service" data-service="Maquila de Personal">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i> Cotizar este servicio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Proceso de Trabajo -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Nuestro Proceso de Trabajo</h2>
+            <p class="text-center lead mb-5">Cómo trabajamos para garantizar la excelencia en cada proyecto</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h5>Consulta y Diagnóstico</h5>
+                        <p>Evaluamos sus necesidades y realizamos un diagnóstico gratuito para entender el alcance del proyecto.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h5>Cotización Detallada</h5>
+                        <p>Preparamos una cotización transparente con desglose de costos, materiales y tiempo de ejecución.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h5>Ejecución del Proyecto</h5>
+                        <p>Nuestro equipo especializado ejecuta el trabajo con los más altos estándares de calidad y seguridad.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h5>Seguimiento y Garantía</h5>
+                        <p>Realizamos seguimiento post-servicio y ofrecemos garantía en todos nuestros trabajos realizados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Estadísticas -->
+    <section class="section-padding section-bg">
+        <div class="container">
+            <h2 class="section-title">En Números</h2>
+            <p class="text-center lead mb-5">Nuestra experiencia y compromiso en cifras</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="stats-card">
+                        <div class="stats-number">200+</div>
+                        <h5>Clientes Satisfechos</h5>
+                        <p>Empresas que confían en nuestros servicios</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="stats-card">
+                        <div class="stats-number">170+</div>
+                        <h5>Proyectos Completados</h5>
+                        <p>Servicios ejecutados con éxito</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="stats-card">
+                        <div class="stats-number">4+</div>
+                        <h5>Años de Experiencia</h5>
+                        <p>En el sector industrial y de mantenimiento</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="stats-card">
+                        <div class="stats-number">98%</div>
+                        <h5>Satisfacción del Cliente</h5>
+                        <p>Índice de satisfacción en nuestros servicios</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Cotización -->
+    <section id="cotizacion" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Solicitar Cotización</h2>
+            <p class="text-center lead mb-5">Complete el formulario para recibir una cotización personalizada sin compromiso</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form id="quoteForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="quoteName" class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="quoteName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="quoteCompany" class="form-label">Empresa</label>
+                                    <input type="text" class="form-control" id="quoteCompany">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="quoteEmail" class="form-label">Correo Electrónico *</label>
+                                    <input type="email" class="form-control" id="quoteEmail" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="quotePhone" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="quotePhone" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="quoteService" class="form-label">Servicio de interés *</label>
+                                <select class="form-select" id="quoteService" required>
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="mantenimiento">Mantenimiento Industrial</option>
+                                    <option value="reciclaje">Reciclaje</option>
+                                    <option value="transporte">Transporte de Carga</option>
+                                    <option value="estructural">Mantenimiento Estructural</option>
+                                    <option value="suministros">Suministros Industriales</option>
+                                    <option value="electricos">Sistemas Eléctricos</option>
+                                    <option value="maquila">Maquila de Personal</option>
+                                    <option value="varios">Varios servicios</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="quoteUrgency" class="form-label">Urgencia del servicio</label>
+                                <select class="form-select" id="quoteUrgency">
+                                    <option value="normal">Normal (1-2 semanas)</option>
+                                    <option value="urgente">Urgente (3-7 días)</option>
+                                    <option value="emergencia">Emergencia (24-48 horas)</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="quoteDescription" class="form-label">Descripción del requerimiento *</label>
+                                <textarea class="form-control" id="quoteDescription" rows="5" placeholder="Describa en detalle lo que necesita..." required></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label for="quoteBudget" class="form-label">Presupuesto aproximado (opcional)</label>
+                                <input type="text" class="form-control" id="quoteBudget" placeholder="Ej: $10,000 - $15,000 MXN">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Solicitar Cotización</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección FAQ -->
+    <section class="section-padding section-bg">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <p class="text-center lead mb-5">Resolvemos tus dudas sobre nuestros servicios</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Qué tipos de mantenimiento industrial ofrecen?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Ofrecemos mantenimiento preventivo, correctivo y predictivo para equipos industriales. Esto incluye reparaciones, lubricación, calibración, cambio de partes y diagnóstico especializado.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Realizan servicios de emergencia?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, contamos con servicio de emergencia 24/7 para mantenimiento industrial y reparaciones urgentes. El costo puede variar según la urgencia y horario, pero garantizamos respuesta rápida.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Qué materiales reciclan?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Reciclamos papel, cartón, plásticos, vidrio, metales (acero, aluminio, cobre), electrónicos, baterías, tarimas, materiales de construcción y chatarra en general.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Qué tipos de transporte tienen disponible?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Contamos con tráileres de 53' y 48', torton, camionetas de 3.5T y 1T, además de equipo especializado para carga pesada y voluminosa.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Ofrecen garantía en sus servicios?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, todos nuestros servicios cuentan con garantía. La duración varía según el tipo de servicio, pero generalmente ofrecemos de 3 a 12 meses de garantía en trabajos realizados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>¿Cuál es su área de cobertura?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Servimos principalmente en el Estado de México y CDMX, pero para servicios de transporte y proyectos especiales podemos cubrir toda la República Mexicana.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-industry me-2"></i> DESIN CORPORATIONS
+                    </div>
+                    <p>Honestos y comprometidos con cada uno de nuestros clientes. ¡Somos tu mejor opción en servicios industriales!</p>
+                    
+                    <div class="mt-4">
+                        <h6>Suscríbete a nuestro boletín</h6>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                            <button class="btn" type="button" style="background-color: var(--gold-medium); color: var(--accent-dark);">Suscribir</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Servicios</h5>
+                    <div class="footer-links">
+                        <a href="servicios.html">Mantenimiento Industrial</a>
+                        <a href="servicios.html">Reciclaje</a>
+                        <a href="servicios.html">Transporte de Carga</a>
+                        <a href="servicios.html">Mantenimiento Estructural</a>
+                        <a href="servicios.html">Suministros Industriales</a>
+                        <a href="servicios.html">Sistemas Eléctricos</a>
+                        <a href="servicios.html">Maquila de Personal</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Empresa</h5>
+                    <div class="footer-links">
+                        <a href="quienessomos.html">Quiénes Somos</a>
+                        <a href="contacto.html">Trabaja con Nosotros</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Contacto</h5>
+                    <div class="footer-contact mb-3">
+                        <p><i class="fas fa-phone-alt"></i> 722 846 6152</p>
+                        <p><i class="fas fa-envelope"></i> desincorporations@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Col. La Constitución Totoltepec</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8am - 5pm</p>
+                        <p><i class="fas fa-clock"></i> Sáb-Dom: 8am - 1pm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 CORENEXUS. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales de servicios -->
+    <!-- Modal Mantenimiento -->
+    <div class="modal fade" id="modalMantenimiento" tabindex="-1" aria-labelledby="modalMantenimientoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalMantenimientoLabel">Mantenimiento Industrial</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Servicios incluidos:</h6>
+                    <ul>
+                        <li>Mantenimiento preventivo programado</li>
+                        <li>Reparaciones correctivas urgentes</li>
+                        <li>Soldadura industrial especializada</li>
+                        <li>Cambio de partes y componentes</li>
+                        <li>Lubricación y engrasado</li>
+                        <li>Enbobinado de motores eléctricos</li>
+                        <li>Diagnóstico técnico especializado</li>
+                    </ul>
+                    
+                    <h6 class="mt-4">Beneficios:</h6>
+                    <ul>
+                        <li>Reducción de paros no programados</li>
+                        <li>Extensión de vida útil de equipos</li>
+                        <li>Optimización del rendimiento operativo</li>
+                        <li>Cumplimiento de normativas de seguridad</li>
+                        <li>Reducción de costos operativos a largo plazo</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-primary" data-service="Mantenimiento Industrial" data-bs-dismiss="modal">
+                            <i class="fas fa-file-invoice-dollar me-2"></i> Solicitar cotización
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reciclaje -->
+    <div class="modal fade" id="modalReciclaje" tabindex="-1" aria-labelledby="modalReciclajeLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalReciclajeLabel">Servicios de Reciclaje</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Materiales que reciclamos:</h6>
+                    <ul>
+                        <li>Papel y cartón industriales</li>
+                        <li>Plásticos (PET, HDPE, PVC, etc.)</li>
+                        <li>Vidrio de todo tipo</li>
+                        <li>Metales (acero, aluminio, cobre, etc.)</li>
+                        <li>Electrónicos y eléctricos</li>
+                        <li>Baterías y pilas</li>
+                        <li>Materiales de construcción</li>
+                        <li>Chatarra y desperdicios metálicos</li>
+                    </ul>
+                    
+                    <h6 class="mt-4">Nuestro proceso:</h6>
+                    <ul>
+                        <li>Recolección en sus instalaciones</li>
+                        <li>Separación y clasificación</li>
+                        <li>Procesamiento adecuado</li>
+                        <li>Certificado de disposición final</li>
+                        <li>Reporte de impacto ambiental</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-primary" data-service="Reciclaje" data-bs-dismiss="modal">
+                            <i class="fas fa-file-invoice-dollar me-2"></i> Solicitar cotización
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Transporte -->
+    <div class="modal fade" id="modalTransporte" tabindex="-1" aria-labelledby="modalTransporteLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTransporteLabel">Transporte de Carga</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Nuestra flota:</h6>
+                    <ul>
+                        <li>Tráileres de 53' </li>
+                        <li>Tráileres de 48' </li>
+                        <li>Torton </li>
+                        <li>Camionetas de 3.5 toneladas</li>
+                        <li>Camionetas de 1 tonelada</li>
+                        <li>Equipo para carga especializada</li>
+                    </ul>
+                    
+                    <h6 class="mt-4">Servicios adicionales:</h6>
+                    <ul>
+                        <li>Embalaje y protección de carga</li>
+                        <li>Seguro de carga incluido</li>
+                        <li>Seguimiento GPS en tiempo real</li>
+                        <li>Personal capacitado en logística</li>
+                        <li>Documentación y permisos</li>
+                        <li>Servicio express y programado</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-primary" data-service="Transporte de Carga" data-bs-dismiss="modal">
+                            <i class="fas fa-file-invoice-dollar me-2"></i> Solicitar cotización
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS y Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll para los enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Actualizar la navegación activa
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Manejo del formulario de cotización
+            document.getElementById('quoteForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simular envío del formulario
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Enviando...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('¡Gracias por tu solicitud de cotización! Hemos recibido tu información. Nos pondremos en contacto contigo en menos de 24 horas con una cotización personalizada.');
+                    this.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            });
+            
+            // Botones de cotización
+            document.querySelectorAll('.btn-quote, .btn-service[data-service]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const service = this.getAttribute('data-service');
+                    if(service) {
+                        // Llenar automáticamente el campo de servicio en el formulario
+                        document.getElementById('quoteService').value = this.getAttribute('data-service').toLowerCase().replace(' ', '');
+                        
+                        // Desplazarse al formulario de cotización
+                        document.getElementById('cotizacion').scrollIntoView({ behavior: 'smooth' });
+                        
+                        // Enfocar el primer campo del formulario
+                        setTimeout(() => {
+                            document.getElementById('quoteName').focus();
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Suscripción a newsletter
+            document.getElementById('subscribeBtn').addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value;
+                if(email && email.includes('@')) {
+                    alert(`¡Gracias por suscribirte con el correo: ${email}! Recibirás nuestras novedades y promociones.`);
+                    document.getElementById('newsletterEmail').value = '';
+                } else {
+                    alert('Por favor ingresa un correo electrónico válido.');
+                }
+            });
+            
+            // FAQ interactivo
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+                    
+                    // Cerrar todas las respuestas
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('show');
+                    });
+                    
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    
+                    // Si no estaba activa, abrir esta
+                    if(!isActive) {
+                        this.classList.add('active');
+                        answer.classList.add('show');
+                    }
+                });
+            });
+            
+            // Enlaces de redes sociales
+            const socialLinks = ['footerFacebook', 'footerInstagram', 'footerLinkedin'];
+            
+            socialLinks.forEach(id => {
+                const element = document.getElementById(id);
+                if(element) {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Esta funcionalidad estará disponible pronto. Mientras tanto, puedes contactarnos por teléfono o email.');
+                    });
+                }
+            });
+            
+            // WhatsApp footer
+            document.getElementById('footerWhatsapp').addEventListener('click', function(e) {
+                e.preventDefault();
+                const phone = '7228466152';
+                const message = "Hola, me gustaría obtener más información sobre los servicios de DESIN CORPORATIONS.";
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            });
+            
+            // Cambiar estilo de la barra de navegación al hacer scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+            
+            // Botones de llamada funcionales
+            document.querySelectorAll('a[href^="tel:"]').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if(window.innerWidth > 768) {
+                        e.preventDefault();
+                        const phone = this.getAttribute('href').replace('tel:', '');
+                        if(confirm(`¿Deseas llamar al ${phone}?`)) {
+                            window.location.href = this.getAttribute('href');
+                        }
+                    }
+                });
+            });
+            
+            // Animaciones de entrada
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Actualizar navegación activa
+            document.querySelector('.nav-link[href="servicios.html"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>
